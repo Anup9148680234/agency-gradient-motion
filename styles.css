@@ -1,0 +1,248 @@
+/* --- Base Setup --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat';
+    background: white; 
+    color: white; 
+    overflow-x: hidden;
+    min-height: 100vh;
+     box-shadow: inset 0 0 0 1000px rgba(184, 103, 255, 0.4); 
+}
+
+
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 60px 8%;
+    display: flex;
+    align-items: center;
+    z-index: 10; 
+   
+}
+
+.content {
+    width: 100%;
+    max-width: 1200px;
+    z-index: 2;
+}
+
+/* --- Top Bar & Typography --- */
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+.separator-line {
+    width: 300px;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.section-label {
+    font-size: 14px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+.bold-text{
+    font-weight: 500;
+  
+}
+
+.description {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 650px;
+    margin-bottom: 80px;
+    font-weight: 300;
+    opacity: 0.9;
+    letter-spacing: 4px;
+}
+
+/* --- Interactive Service List --- */
+
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.service-item {
+    position: relative;
+    display: flex;
+    align-items: space-between;
+    cursor: pointer;
+    width: 100vh;
+    margin: 15px 0px;
+}
+
+/* The Text Styling */
+.item-text {
+    font-size: clamp(40px, 5vw, 80px); /* Your requested sizing */
+    line-height: 1;
+    font-weight: 400; 
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 2; 
+}
+
+.item-text span {
+    font-weight: 600;
+}
+
+/* --- The Hover Elements (Arrow & Image) --- */
+
+.hover-group {
+ 
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    margin-left: 30px;
+    margin-top: 3vw;
+    pointer-events: none;
+}
+
+/* Yellow Arrow Box */
+.arrow-box {
+    background-color: #F0F296; /* The design yellow */
+    padding: 15px 40px;
+    padding-right: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: left center;
+    transform: scaleX(0); /* Hidden by default */
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.3s ease;
+}
+
+.arrow-icon {
+    font-size: 30px;
+    color: #000;
+    font-weight: bold;
+    transform: translateX(-20px);
+    transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.arrow-icon img{
+    width: 50px;
+    height: 40px;
+}
+
+
+/* Floating Preview Image */
+.hover-image {
+    position: absolute;
+    left: 200px;
+    width: 100px;
+    height: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 10;
+    transform: scale(0) rotate(-10deg);
+    opacity: 0;
+    transform-origin: bottom left;
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.4s ease;
+}
+
+/* --- Hover Triggers --- */
+
+.service-item:hover .item-text {
+    color: #F0F296; /* Changes text to yellow on hover */
+}
+
+.service-item:hover .arrow-box {
+    transform: scaleX(1);
+    opacity: 1;
+}
+
+.service-item:hover .arrow-icon {
+    transform: translateX(0);
+}
+
+.service-item:hover .hover-image {
+    transform: scale(1) rotate(-12deg);
+    opacity: 1;
+    transition-delay: 0.1s;
+    width: 200px; /* Slightly larger on hover */
+    height: 200px;
+}
+
+/* --- Your Background Blobs & Animation --- */
+
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.7;
+    animation: moveAndRotate 10s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    width: 600px;
+    height: 600px;
+    background: #ee4780;
+    top: -20%;
+    left: -20%;
+    animation-delay: -5s;
+}
+
+.blob-2 {
+    width: 700px;
+    height: 700px;
+    background: #792B80;
+    bottom: 10%;
+    right: 10%;
+    animation-delay: 10s;
+}
+
+.blob-3 {
+    width: 500px;
+    height: 500px;
+    background: #ee4780;
+    top: 10%;
+    right: 10%;
+    opacity: 0.5;
+    animation-duration: -10s;
+}
+
+.blob-4 {
+    width: 600px;
+    height: 600px;
+    background: #792B80;
+    bottom: 10%;
+    left: 10%;
+    opacity: 0.5;
+    animation-duration: 20s;
+}
+
+/* Your Specific Keyframes */
+@keyframes moveAndRotate {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(300px, 500px) rotate(45deg); }
+    66% { transform: translate(-200px, 200px) rotate(90deg); }
+    100% { transform: translate(100px, -300px) rotate(135deg); }
+}
